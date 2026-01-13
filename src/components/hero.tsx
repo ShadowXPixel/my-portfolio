@@ -23,10 +23,10 @@ export function Hero() {
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Button asChild size="lg">
-            <Link href="#projects">View Projects</Link>
+            <Link href="/about">About Me</Link>
           </Button>
           <Button asChild variant="secondary" size="lg">
-            <Link href="#contact">Contact Me</Link>
+            <Link href="/contact">Contact Me</Link>
           </Button>
         </div>
       </div>

@@ -6,17 +6,18 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/about', label: 'About' },
+  { href: '/skills', label: 'Skills' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,9 +49,9 @@ export function Header() {
 
         <nav className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
-            <Button key={link.href} variant="ghost" asChild>
-              <Link href={link.href}>{link.label}</Link>
-            </Button>
+             <Button key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} asChild>
+               <Link href={link.href}>{link.label}</Link>
+             </Button>
           ))}
         </nav>
 
@@ -75,7 +76,7 @@ export function Header() {
             {navLinks.map((link) => (
               <Button
                 key={link.href}
-                variant="ghost"
+                variant={pathname === link.href ? "secondary" : "ghost"}
                 className="w-full"
                 asChild
               >
