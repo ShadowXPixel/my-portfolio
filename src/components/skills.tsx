@@ -22,9 +22,11 @@ export function Skills() {
           {skills.map((skill, index) => (
             <Card
               key={index}
-              className="group relative flex flex-col items-center justify-center gap-4 rounded-xl border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:!opacity-100 [transform-style:preserve-3d] group-hover:opacity-50 hover:[transform:rotateY(0deg)_rotateX(0deg)]"
+              className="group relative flex flex-col items-center justify-center gap-4 rounded-xl border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:!opacity-100 hover:[transform:rotateY(0deg)_rotateX(0deg)] hover:-translate-y-1 hover:shadow-2xl hover:ring-2 hover:ring-primary/50 [transform-style:preserve-3d] group-hover:opacity-50"
               style={{
-                transform: `rotateY(${(index % 4) * 5 - 10}deg) rotateX(${Math.floor(index / 4) * 5 - 5}deg) translateZ(-10px)`,
+                transform: `rotateY(${(index % 4) * 5 - 10}deg) rotateX(${
+                  Math.floor(index / 4) * 5 - 5
+                }deg) translateZ(-10px)`,
               }}
             >
               <div className="absolute inset-0 z-[-1] rounded-xl bg-card/80 opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
