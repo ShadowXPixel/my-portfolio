@@ -1,126 +1,59 @@
 'use client';
 
-import { useEffect, useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { Mail, MapPin } from 'lucide-react';
+import Link from 'next/link';
 import { Section, SectionHeader } from './section-wrapper';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
+import { Card, CardContent, CardHeader } from './ui/card';
 import { Button } from './ui/button';
-import { useToast } from '@/hooks/use-toast';
-import { submitContactForm, type ContactFormState } from '@/app/actions';
-import { Loader2 } from 'lucide-react';
 
-const contactFormSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email.' }),
-  message: z
-    .string()
-    .min(10, { message: 'Message must be at least 10 characters.' }),
-});
-
-type ContactFormValues = z.infer<typeof contactFormSchema>;
-
-const SubmitButton = () => {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending} className="w-full">
-      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-      Send Message
-    </Button>
-  );
-};
+const contactInfo = [
+  {
+    icon: <Mail className="h-6 w-6" />,
+    title: 'Email',
+    content: 'workwithshadow2204@gmail.com',
+    href: 'mailto:workwithshadow2204@gmail.com',
+    cta: 'Send an Email',
+  },
+  {
+    icon: <MapPin className="h-6 w-6" />,
+    title: 'Location',
+    content: 'Patna, Bihar',
+    href: '#',
+    cta: 'View on Map',
+  },
+];
 
 export function Contact() {
-  const { toast } = useToast();
-  const [state, formAction] = useActionState(submitContactForm, null);
-
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      message: '',
-    },
-  });
-
-  useEffect(() => {
-    if (state?.status === 'success') {
-      toast({
-        title: 'Success!',
-        description: state.message,
-      });
-      form.reset();
-    } else if (state?.status === 'error') {
-      toast({
-        title: 'Error',
-        description: state.message,
-        variant: 'destructive',
-      });
-    }
-  }, [state, toast, form]);
-
   return (
     <Section id="contact">
       <SectionHeader
         title="Get In Touch"
-        description="Have a project in mind or just want to say hello? Drop me a line."
+        description="Have a project in mind or just want to say hello? I'd love to hear from you."
       />
-      <div className="mx-auto max-w-xl">
-        <Form {...form}>
-          <form action={formAction} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Your Name" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input placeholder="your.email@example.com" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Message</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Your message..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <SubmitButton />
-          </form>
-        </Form>
+      <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+        {contactInfo.map((item, index) => (
+          <Card
+            key={index}
+            className="group transform-gpu border-white/10 bg-white/5 p-4 shadow-lg shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-2 hover:ring-primary/50"
+          >
+            <CardHeader className="flex flex-row items-center gap-4 pb-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                {item.icon}
+              </div>
+              <h3 className="font-headline text-xl font-semibold">
+                {item.title}
+              </h3>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="font-headline text-lg">{item.content}</p>
+              <Button asChild>
+                <Link href={item.href} target={item.href.startsWith('mailto') ? '_self' : '_blank'}>
+                  {item.cta}
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </Section>
   );
