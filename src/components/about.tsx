@@ -7,6 +7,10 @@ import {
   Scaling,
   RefreshCw,
   Users,
+  ShieldCheck,
+  Sparkles,
+  Heart,
+  Bolt,
 } from 'lucide-react';
 import { Section, SectionHeader } from './section-wrapper';
 import { Card, CardContent, CardHeader } from './ui/card';
@@ -50,34 +54,89 @@ const philosophies = [
   },
 ];
 
+const values = [
+  {
+    icon: <ShieldCheck className="h-6 w-6" />,
+    title: 'Integrity',
+    description:
+      'Honest communication, transparent processes, and ethical coding practices form the foundation of every project I undertake. Trust is earned through consistent reliability.',
+  },
+  {
+    icon: <Sparkles className="h-6 w-6" />,
+    title: 'Excellence',
+    description:
+      "Good enough isn't good enough. I pursue mastery in my craft, constantly refining skills and pushing boundaries to deliver exceptional results.",
+  },
+  {
+    icon: <Heart className="h-6 w-6" />,
+    title: 'Passion',
+    description:
+      'I build with enthusiasm and a genuine love for the craft. This passion fuels my drive to create beautiful, functional, and memorable digital experiences.',
+  },
+  {
+    icon: <Bolt className="h-6 w-6" />,
+    title: 'Impact',
+    description:
+      "I focus on delivering solutions that matter. My goal is to create technology that solves real-world problems and provides measurable value to users and businesses.",
+  },
+];
+
 export function About() {
   return (
-    <Section id="about">
-      <SectionHeader
-        title="Technical Philosophy"
-        description="Core principles that guide my approach to web development and problem-solving."
-      />
+    <>
+      <Section id="about">
+        <SectionHeader
+          title="Technical Philosophy"
+          description="Core principles that guide my approach to web development and problem-solving."
+        />
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {philosophies.map((item, index) => (
-          <Card
-            key={index}
-            className="group transform-gpu border-white/10 bg-white/5 p-4 shadow-lg shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-2 hover:ring-primary/50"
-          >
-            <CardHeader className="flex flex-row items-center gap-4 pb-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                {item.icon}
-              </div>
-              <h3 className="font-headline text-xl font-semibold">
-                {item.title}
-              </h3>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">{item.description}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </Section>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {philosophies.map((item, index) => (
+            <Card
+              key={index}
+              className="group transform-gpu border-white/10 bg-white/5 p-4 shadow-lg shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-2 hover:ring-primary/50"
+            >
+              <CardHeader className="flex flex-row items-center gap-4 pb-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                  {item.icon}
+                </div>
+                <h3 className="font-headline text-xl font-semibold">
+                  {item.title}
+                </h3>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{item.description}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+      <Section id="values">
+        <SectionHeader
+          title="Core Values"
+          description="The principles that define my work ethic and professional approach."
+        />
+        <div className="grid gap-8 md:grid-cols-2">
+          {values.map((item, index) => (
+            <Card
+              key={index}
+              className="group transform-gpu border-white/10 bg-white/5 p-4 shadow-lg shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-2 hover:ring-primary/50"
+            >
+              <CardHeader className="flex flex-row items-center gap-4 pb-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  {item.icon}
+                </div>
+                <h3 className="font-headline text-2xl font-semibold">
+                  {item.title}
+                </h3>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{item.description}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }
