@@ -4,23 +4,39 @@ import { skills } from '@/lib/data';
 
 export function Skills() {
   return (
-    <Section id="skills">
+    <Section id="skills" className="relative overflow-hidden">
       <SectionHeader
-        title="Skills"
-        description="A look at the technologies I work with."
+        title="Technologies"
+        description="I work with a modern tech stack to build fast, scalable, and robust web applications."
       />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 [perspective:2000px]">
-        {skills.map((skill, index) => (
-          <Card
-            key={index}
-            className="group flex flex-col items-center justify-center gap-4 p-6 transition-all duration-300 hover:shadow-lg [transform-style:preserve-3d] hover:[transform:rotateY(15deg)_rotateX(5deg)]"
-          >
-            <div className='duration-300 [transform:translateZ(40px)] group-hover:[transform:translateZ(60px)]'>
-              <skill.icon className="h-12 w-12 text-primary" />
-            </div>
-            <p className="font-medium [transform:translateZ(20px)]">{skill.name}</p>
-          </Card>
-        ))}
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="absolute -left-48 -top-48 z-0 h-[400px] w-[600px] scale-150 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.1),transparent_40%)] opacity-50"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-48 -bottom-48 z-0 h-[400px] w-[600px] scale-150 bg-[radial-gradient(circle_at_center,hsl(var(--accent)/0.1),transparent_50%)] opacity-50"
+        />
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 [perspective:1000px]">
+          {skills.map((skill, index) => (
+            <Card
+              key={index}
+              className="group relative flex flex-col items-center justify-center gap-4 rounded-xl border-white/5 bg-white/5 p-6 shadow-xl shadow-black/10 backdrop-blur-sm transition-all duration-300 hover:!opacity-100 [transform-style:preserve-3d] group-hover:opacity-50 hover:[transform:rotateY(0deg)_rotateX(0deg)]"
+              style={{
+                transform: `rotateY(${(index % 4) * 5 - 10}deg) rotateX(${Math.floor(index / 4) * 5 - 5}deg) translateZ(-10px)`,
+              }}
+            >
+              <div className="absolute inset-0 z-[-1] rounded-xl bg-card/80 opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="duration-300 [transform:translateZ(40px)] group-hover:[transform:translateZ(60px)]">
+                <skill.icon className="h-16 w-16 text-primary drop-shadow-lg" />
+              </div>
+              <p className="font-headline text-lg font-medium [transform:translateZ(20px)]">
+                {skill.name}
+              </p>
+            </Card>
+          ))}
+        </div>
       </div>
     </Section>
   );

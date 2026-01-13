@@ -10,7 +10,6 @@ import { usePathname } from 'next/navigation';
 
 const navLinks = [
   { href: '/about', label: 'About' },
-  { href: '/skills', label: 'Skills' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -41,7 +40,7 @@ export function Header() {
       <div className="container mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
-          className="font-headline text-xl font-medium"
+          className="bg-gradient-to-br from-foreground to-primary bg-clip-text font-headline text-xl font-medium text-transparent"
           onClick={() => isMenuOpen && setIsMenuOpen(false)}
         >
           Ankur
