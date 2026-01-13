@@ -1,5 +1,5 @@
 import { Section, SectionHeader } from './section-wrapper';
-import { Card, CardContent } from './ui/card';
+import { Card } from './ui/card';
 import { skills } from '@/lib/data';
 
 export function Skills() {
@@ -22,7 +22,7 @@ export function Skills() {
           {skills.map((skill, index) => (
             <Card
               key={index}
-              className="group relative flex flex-col items-center justify-center gap-4 rounded-xl border-white/5 bg-white/5 p-6 shadow-xl shadow-black/10 backdrop-blur-sm transition-all duration-300 hover:!opacity-100 [transform-style:preserve-3d] group-hover:opacity-50 hover:[transform:rotateY(0deg)_rotateX(0deg)]"
+              className="group relative flex flex-col items-center justify-center gap-4 rounded-xl border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:!opacity-100 [transform-style:preserve-3d] group-hover:opacity-50 hover:[transform:rotateY(0deg)_rotateX(0deg)]"
               style={{
                 transform: `rotateY(${(index % 4) * 5 - 10}deg) rotateX(${Math.floor(index / 4) * 5 - 5}deg) translateZ(-10px)`,
               }}
