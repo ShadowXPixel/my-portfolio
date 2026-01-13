@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-1",
+      "description": "A screenshot of a modern web application dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1609921141835-710b7fa6e438?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWIlMjBhcHB8ZW58MHx8fHwxNzY4Mjg1MzgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "web app"
+    },
+    {
+      "id": "project-2",
+      "description": "A screenshot of an e-commerce website product page.",
+      "imageUrl": "https://images.unsplash.com/photo-1656486081163-a77f720a2789?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlY29tbWVyY2UlMjBzaXRlfGVufDB8fHx8MTc2ODI4NTM4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ecommerce site"
+    },
+    {
+      "id": "project-3",
+      "description": "A screenshot of a mobile-responsive blog layout.",
+      "imageUrl": "https://images.unsplash.com/photo-1623697899817-2e067e4a4036?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxibG9nJTIwbGF5b3V0fGVufDB8fHx8MTc2ODI4NTM4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blog layout"
+    }
+  ]
 }
